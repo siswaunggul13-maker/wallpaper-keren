@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijau Tenang — Lively Wallpaper</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="world">
+  <!-- ====== LATAR & DEKORASI ====== -->
+  <div class="bg"></div>
+  <div class="floor"></div>
+  <div class="grain"></div>
+  <div class="layer deco" data-depth="0.6">
+    <div class="torus t1"></div>
+    <div class="sphere s-xl" style="right:-70px;top:-60px"></div>
+    <div class="sphere s-sm" style="left:210px;top:150px"></div>
+  </div>
+  <div class="layer deco" data-depth="1.1">
+    <div class="sphere s-md float-a" style="left:1330px;top:560px"></div>
+    <div class="sphere s-xs float-b" style="left:1300px;top:490px"></div>
+    <div class="sphere s-sm float-b" style="left:540px;top:780px"></div>
+    <div class="sphere s-lg float-a" style="right:-40px;bottom:-50px"></div>
+    <div class="torus t2"></div>
+  </div>
+  <div class="layer deco" data-depth="1.6" id="sparkles"></div>
+</div>
+
+<!-- ====== PANGGUNG 1920x1080 (diskalakan otomatis) ====== -->
+<div id="stage">
+
+  <!-- Judul bulan di belakang karakter -->
+  <div class="layer hero-title" data-depth="0.35">
+    <div class="script" id="greetScript">Selamat datang di</div>
+    <div class="month" id="bigMonth"><span>DESEMBER</span></div>
+  </div>
+
+  <!-- Karakter utama -->
+  <div class="layer char-wrap" data-depth="0.15">
+    <div class="char-shadow"></div>
+    <img id="character" src="assets/img/karakter.png" alt="Karakter" draggable="false">
+    <div class="bubble" id="bubble"><span id="bubbleText">Assalamu'alaikum!</span></div>
+  </div>
+
+  <!-- Buku jurnal (tertutup) -->
+  <button class="book-closed" id="bookClosed" title="Buka jurnal">
+    <span class="bc-spine"></span>
+    <span class="bc-cover">
+      <span class="bc-emboss">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M12 3c2 3 5 4 8 4-1 7-4 11-8 14C8 18 5 14 4 7c3 0 6-1 8-4z"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M12 7v10"/></svg>
+        <b>Jurnal</b><i id="bcYear">2026</i>
+      </span>
+    </span>
+    <span class="bc-pages"></span>
+    <span class="bc-ribbon"></span>
+    <span class="bc-hint">klik untuk membuka</span>
+  </button>
+
+  <!-- ========== KOLOM KIRI ========== -->
+  <section class="col left">
+    <!-- Jam -->
+    <div class="card clock-card">
+      <div class="clock-row">
+        <div class="time" id="time"><span id="hh">00</span><i class="colon">:</i><span id="mm">00</span></div>
+        <div class="time-side">
+          <span id="ss">00</span>
+          <span id="ampm"></span>
+        </div>
+      </div>
+      <div class="date-line" id="dateLine">Selasa, 8 Desember 2026</div>
+      <div class="hijri-line"><span id="hijriLine">—</span><span class="dot">•</span><span id="greetLine">Selamat malam</span></div>
+    </div>
+
+    <!-- Cuaca -->
+    <div class="card weather-card">
+      <div class="card-head">
+        <h3>Cuaca</h3>
+        <button class="city-btn" id="cityBtn" title="Ganti kota">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span id="cityName">Jakarta</span>
+        </button>
+      </div>
+      <form class="city-form hidden" id="cityForm">
+        <input id="cityInput" placeholder="Ketik nama kota…" autocomplete="off">
+        <button type="submit">Cari</button>
+      </form>
+      <div class="w-now">
+        <div class="w-icon" id="wIcon"></div>
+        <div class="w-temp"><span id="wTemp">--</span><sup>°C</sup></div>
+        <div class="w-meta">
+          <b id="wDesc">Memuat…</b>
+          <span>Terasa <b id="wFeel">--</b>°</span>
+          <span><svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M12 2s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg> <b id="wHum">--</b>%  ·  <svg viewBox="0 0 24 24" width="12" height="12"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg> <b id="wWind">--</b> km/j</span>
+        </div>
+      </div>
+      <div class="w-days" id="wDays"></div>
+      <div class="w-foot" id="wFoot">—</div>
+    </div>
+
+    <!-- Waktu sholat -->
+    <div class="card prayer-card">
+      <div class="card-head">
+        <h3>Waktu Sholat</h3>
+        <span class="next-pill" id="nextPrayer">—</span>
+      </div>
+      <div class="prayer-row" id="prayerRow"></div>
+    </div>
+  </section>
+
+  <!-- ========== KOLOM KANAN ========== -->
+  <section class="col right">
+    <!-- Kalender -->
+    <div class="card cal-card">
+      <div class="card-head">
+        <h3 id="calTitle">Desember 2026</h3>
+        <div class="cal-nav">
+          <button id="calPrev" title="Bulan sebelumnya">‹</button>
+          <button id="calToday" title="Hari ini">●</button>
+          <button id="calNext" title="Bulan berikutnya">›</button>
+        </div>
+      </div>
+      <div class="cal-sub" id="calSub">Jumadil Akhir 1448 H</div>
+      <div class="cal-grid head"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span class="fri">Jum</span><span>Sab</span></div>
+      <div class="cal-grid days" id="calDays"></div>
+      <div class="cal-legend"><span><i class="lg-j"></i>ada catatan jurnal</span><span>klik tanggal → buka jurnal</span></div>
+    </div>
+
+    <!-- To-do -->
+    <div class="card todo-card">
+      <div class="card-head">
+        <h3>To-Do</h3>
+        <div class="todo-prog"><svg viewBox="0 0 36 36" width="26" height="26"><circle cx="18" cy="18" r="15" class="ring-bg"/><circle cx="18" cy="18" r="15" class="ring-fg" id="todoRing"/></svg><span id="todoCount">0/0</span></div>
+      </div>
+      <form class="todo-form" id="todoForm">
+        <input id="todoInput" placeholder="Tambah tugas, tekan Enter…" maxlength="120" autocomplete="off">
+        <button type="submit" title="Tambah">+</button>
+      </form>
+      <div class="todo-tabs" id="todoTabs">
+        <button data-f="all" class="on">Semua</button><button data-f="open">Aktif</button><button data-f="done">Selesai</button>
+        <button class="clear" id="todoClear" title="Hapus tugas selesai">Bersihkan</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+    </div>
+
+    <!-- Murottal -->
+    <div class="card quran-card">
+      <div class="q-top">
+        <div class="q-disc" id="qDisc"><div class="q-disc-in">۞</div></div>
+        <div class="q-info">
+          <span class="q-label">Murottal</span>
+          <b class="q-surah" id="qSurah">Al-Fatihah</b>
+          <span class="q-ar" id="qAr">الفاتحة</span>
+          <span class="q-reciter" id="qReciterName">Mishary Alafasy</span>
+        </div>
+        <div class="q-eq" id="qEq"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="q-bar"><span id="qCur">0:00</span><input type="range" id="qSeek" min="0" max="1000" value="0"><span id="qDur">0:00</span></div>
+      <div class="q-ctrl">
+        <button id="qRepeat" title="Ulang: berlanjut ke surah berikut"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><em id="qRepeatTag">∞</em></button>
+        <button id="qPrev" title="Surah sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button id="qPlay" class="play" title="Putar / jeda"><svg id="qPlayIco" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <button id="qNext" title="Surah berikutnya"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <div class="q-vol"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4zM16 8a5 5 0 0 1 0 8" stroke="currentColor" stroke-width="1.6" fill-rule="evenodd"/></svg><input type="range" id="qVol" min="0" max="100" value="80"></div>
+      </div>
+      <div class="q-sel">
+        <select id="qSurahSel" title="Pilih surah"></select>
+        <select id="qReciterSel" title="Pilih qari"></select>
+      </div>
+      <div class="q-status" id="qStatus"></div>
+    </div>
+  </section>
+
+  <!-- Tombol pengaturan -->
+  <button class="gear" id="gearBtn" title="Pengaturan & cadangan data">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4L10.6 6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+  </button>
+</div>
+
+<!-- ====== JURNAL TERBUKA (overlay) ====== -->
+<div class="journal-overlay" id="journal" aria-hidden="true">
+  <div class="j-backdrop" id="jBackdrop"></div>
+  <div class="book-scale" id="bookScale"><div class="book3d" id="book3d">
+    <div class="b-page b-left">
+      <div class="pg-inner">
+        <div class="pg-head">
+          <span class="pg-kicker">Jurnal Harian</span>
+          <h2 id="jDateTitle">Selasa</h2>
+          <p id="jDateSub">8 Desember 2026</p>
+          <p class="pg-hijri" id="jHijri"></p>
+        </div>
+        <div class="mood">
+          <span class="mood-l">Suasana hati hari ini</span>
+          <div class="mood-row" id="moodRow">
+            <button data-m="1" title="Sedih">😢</button><button data-m="2" title="Lelah">😮‍💨</button><button data-m="3" title="Biasa">😐</button><button data-m="4" title="Senang">🙂</button><button data-m="5" title="Bahagia">🤩</button>
+          </div>
+        </div>
+        <div class="grat">
+          <span class="mood-l">Satu hal yang aku syukuri</span>
+          <input id="jGrat" maxlength="140" placeholder="Alhamdulillah untuk…">
+        </div>
+        <div class="j-index">
+          <span class="mood-l">Catatan terakhir</span>
+          <ul id="jIndex"></ul>
+        </div>
+        <div class="pg-num" id="pgNumL">1</div>
+      </div>
+    </div>
+    <div class="b-page b-right">
+      <div class="pg-inner">
+        <textarea id="jText" spellcheck="false" placeholder="Tulis ceritamu hari ini di sini…&#10;&#10;Semua tulisan tersimpan otomatis — tetap ada walau komputer dimatikan."></textarea>
+        <div class="j-foot"><span id="jSaved">Tersimpan ✓</span><span id="jWords">0 kata</span></div>
+        <div class="pg-num" id="pgNumR">2</div>
+      </div>
+    </div>
+    <!-- sampul yang berputar saat dibuka -->
+    <div class="b-cover" id="bCover">
+      <div class="b-cover-front"><span class="bc-emboss big"><svg viewBox="0 0 24 24" width="56" height="56"><path fill="none" stroke="currentColor" stroke-width="1.1" d="M12 3c2 3 5 4 8 4-1 7-4 11-8 14C8 18 5 14 4 7c3 0 6-1 8-4z"/><path fill="none" stroke="currentColor" stroke-width="1.1" d="M12 7v10"/></svg><b>Jurnal</b><i>catatan hati &amp; hari</i></span></div>
+      <div class="b-cover-back"></div>
+    </div>
+    <!-- halaman yang dibalik saat ganti tanggal -->
+    <div class="b-flip" id="bFlip"><div class="f-front"></div><div class="f-back"></div></div>
+    <div class="b-spine"></div>
+    <div class="b-tools">
+      <button id="jPrev" title="Hari sebelumnya">‹ Kemarin</button>
+      <button id="jToday" title="Hari ini">Hari ini</button>
+      <button id="jNext" title="Hari berikutnya">Besok ›</button>
+      <button id="jClose" class="j-close" title="Tutup jurnal">Tutup ✕</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ====== PANEL PENGATURAN ====== -->
+<div class="settings" id="settings" aria-hidden="true">
+  <div class="set-card">
+    <div class="card-head"><h3>Pengaturan</h3><button class="x" id="setClose">✕</button></div>
+    <label class="set-row"><span>Format jam 24</span><input type="checkbox" id="set24" checked></label>
+    <label class="set-row"><span>Efek parallax mouse</span><input type="checkbox" id="setParallax" checked></label>
+    <label class="set-row"><span>Tampilkan detik</span><input type="checkbox" id="setSeconds" checked></label>
+    <label class="set-row"><span>Lanjutkan murottal otomatis saat wallpaper dimuat</span><input type="checkbox" id="setAutoResume" checked></label>
+    <div class="set-sep"></div>
+    <p class="set-note">Data (to-do, jurnal, pengaturan) tersimpan otomatis di penyimpanan Lively dan tetap ada setelah komputer dimatikan. Untuk berjaga-jaga, buat cadangan:</p>
+    <div class="set-btns">
+      <button id="bkExport">Salin cadangan</button>
+      <button id="bkDownload">Unduh .json</button>
+      <button id="bkImport">Pulihkan…</button>
+    </div>
+    <textarea id="bkArea" class="hidden" placeholder="Tempel teks cadangan di sini lalu klik Pulihkan lagi"></textarea>
+    <p class="set-note small" id="bkMsg"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="none"></audio>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
