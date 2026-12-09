@@ -105,7 +105,7 @@ input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- kolom & kartu ---------- */
 .col{position:absolute;top:44px;bottom:44px;width:440px;display:flex;flex-direction:column;gap:18px;z-index:4}
-.col.left{left:48px}.col.right{right:48px}
+.col.left{left:36px}.col.right{right:36px}
 .card{position:relative;border-radius:var(--r);padding:20px 22px;background:var(--glass);
   border:1px solid var(--glass-b);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
   box-shadow:0 24px 50px -24px rgba(10,60,28,.45), inset 0 1px 0 rgba(255,255,255,.6)}
@@ -345,6 +345,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .book-scale{transform:scale(var(--bs,1));transform-style:preserve-3d}
 
+#centerBox{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translateX(var(--cx,0px));pointer-events:none}
+#centerBox>*{pointer-events:auto}
+#centerBox .layer{pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -371,6 +375,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 <!-- ====== PANGGUNG 1920x1080 (diskalakan otomatis) ====== -->
 <div id="stage">
 
+  <div id="centerBox">
   <!-- Judul bulan di belakang karakter -->
   <div class="layer hero-title" data-depth="0.35">
     <div class="script" id="greetScript">Selamat datang di</div>
@@ -397,6 +402,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     <span class="bc-ribbon"></span>
     <span class="bc-hint">klik untuk membuka</span>
   </button>
+
+  </div>
 
   <!-- ========== KOLOM KIRI ========== -->
   <section class="col left">
@@ -736,7 +743,10 @@ var stage = $("stage"), world = $("world");
 function fit(){
   var w = window.innerWidth, h = window.innerHeight;
   var sc = Math.min(w/1920, h/1080), cv = Math.max(w/1920, h/1080);
-  stage.style.transform = "translate("+((w-1920*sc)/2)+"px,"+((h-1080*sc)/2)+"px) scale("+sc+")";
+  var sw = w/sc;                       // lebar panggung mengikuti lebar layar
+  stage.style.width = sw.toFixed(1)+"px";
+  document.documentElement.style.setProperty("--cx", ((sw-1920)/2).toFixed(1)+"px");
+  stage.style.transform = "translate(0px,"+((h-1080*sc)/2)+"px) scale("+sc+")";
   world.style.transform = "translate("+((w-1920*cv)/2)+"px,"+((h-1080*cv)/2)+"px) scale("+cv+")";
   var bs = Math.min(1, w/1320, h/880);
   document.documentElement.style.setProperty("--bs", bs.toFixed(3));
